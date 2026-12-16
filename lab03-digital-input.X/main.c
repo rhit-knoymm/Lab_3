@@ -35,6 +35,11 @@
     EXCEED AMOUNT OF FEES, IF ANY, YOU PAID DIRECTLY TO MICROCHIP FOR 
     THIS SOFTWARE.
 */
+/*
+    Name: Mason Knoy
+    Last modified: 12/16/2026
+    Decription: Uses switches to turn on LEDs
+*/
 #include "mcc_generated_files/system/system.h"
 
 /*
