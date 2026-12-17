@@ -15,17 +15,24 @@ psect   ledfunc,local,class=CODE,reloc=2 ; PIC18 MUST use reloc instead of delta
 ;   define functions called by C source files as global (with _)
 global _ledInit      ; extern of ledInit() function goes in the C source file
 _ledInit:
-    ; TODO  implement LED output init function for pins 4 to 7 of Port D 
-    ;   - copy code from 'Initialize System' portion of main from Lab 2, be sure
-    ;      that friendly prgramming practice is used (only affect upper 4 pins)
+    movlw   0x0F   ; load W with bitmask to clear upper 4 bits
+    banksel LATD            ; set Bank Select value for LATx registers (bank 01)
+    andwf   LATD, f, b      ; bitwise-AND W with LATD and store result in LATD
+    
+    movlw 0x0F ; setting up the top 4 bits to be output
+    banksel TRISD
+    andwf TRISD, f, b
+    
+    movlw 0x0F ; setting up the top 4 bits to be push-pull
+    banksel ODCOND
+    andwf ODCOND, f, b
     
     return                  ; void return
 
-global _writeLED      ; extern of writeLED() function goes in the C source file
+global _writeLED(); extern of writeLED() function goes in the C source file
 _writeLED:
-    ; TODO  implement function to set upper 4-bit value of Port D output based
-    ;           on lower 4 bits of input operand
-    ;   - for a function with only a single-byte operand, value is placed in W
-    ; See Chapter 19. I/O Ports of data sheet
-
-    return                  ; void return
+    banksel PORTD
+    movwf PORTD
+    swapf PORTD
+    
+    return                   ; void return
