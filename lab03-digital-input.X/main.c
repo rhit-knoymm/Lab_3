@@ -42,24 +42,10 @@
 */
 #include "mcc_generated_files/system/system.h"
 
-#include "switch_driver.S"
 /*!
  * @brief Initializes Port D pins to drive LEDs
  * @details Configure Port D pins 4 to 7 as digital outputs 
  */
-
-    movlw   LED_CLEAR_BITMASK   ; load W with bitmask to clear upper 4 bits
-    banksel LATD            ; set Bank Select value for LATx registers (bank 01)
-    andwf   LATD, f, b      ; bitwise-AND W with LATD and store result in LATD
-    
-    movlw LED_CLEAR_BITMASK ; setting up the top 4 bits to be output
-    banksel TRISD
-    andwf TRISD, f, b
-    
-    movlw LED_CLEAR_BITMASK ; setting up the top 4 bits to be push-pull
-    banksel ODCOND
-    andwf ODCOND, f, b
-    
 extern void ledInit(void);
 
 /*!
