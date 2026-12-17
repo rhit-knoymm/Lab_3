@@ -19,10 +19,11 @@ psect   swfunc,local,class=CODE,reloc=2 ; PIC18
 ;_bar:
 ;    movf PORTA,w    ; here we use a symbol defined via xc.inc
 ;    return
-    
+ global _swInit ; extern of swInit() function goes in the C source file
+_swInit:   
     movlw 0x0F
     banksel TRISB
-    andwf TRISB, f, b
+    iorwf TRISB, f, b
     
     movlw 0x00
     banksel ANSELB
@@ -30,14 +31,14 @@ psect   swfunc,local,class=CODE,reloc=2 ; PIC18
     
     movlw 0x0F
     banksel WPUB
-    andwf WPUB, f, b
-extern void swInit(void);
+    iorwf WPUB, f, b
+
 
 ; TODO create switch init function for pins 0 to 3 of Port B
-global _swInit ; extern of swInit() function goes in the C source file
-_swInit:
+global _readSW ; extern of swInit() function goes in the C source file
+_readSW:
     banksel PORTB
-    movf PORTB, w
-    COMF PORTB
-    andlw 0x0F
- return ; void return
+    COMF PORTB, w, b
+
+    swapf WREG, w
+ return
